@@ -1,4 +1,4 @@
-# 🌦️Weather Forecast App
+# 🌦️Pronóstico del Clima App
 Una aplicación web sencilla y elegante para consultar el clima, construida con HTML5, CSS3 y JavaScript vanila. El proyecto destaca por su interfaz limpia y una experiencia de usuario fluida con cambios dinámicos de fondo según la temperatura.
 
 <br>
