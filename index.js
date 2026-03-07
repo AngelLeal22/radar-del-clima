@@ -1,3 +1,4 @@
+//selectores
 const apiKey = "d88abc7aa19d888865cfb241acba2f6f";
 const searchBtn = document.querySelector(".fa-search");
 const cityInput = document.querySelector(".search-container input");
@@ -16,22 +17,22 @@ async function checkWeather(city) {
 
         const data = await response.json();
 
-        // Actualizamos el DOM
+        // actualizamos el DOM
         document.getElementById("ciudad").innerHTML = data.name;
         document.getElementById("temperatura").innerHTML = `${Math.round(data.main.temp)}°C`;
         
-        // Capitalizar descripción
+        // descripcion
         const desc = data.weather[0].description;
         document.getElementById("descripcion").innerHTML = desc.charAt(0).toUpperCase() + desc.slice(1);
         
         document.getElementById("humedad").innerHTML = `Humedad: ${data.main.humidity}%`;
         document.getElementById("viento").innerHTML = `Viento: ${data.wind.speed} km/h`;
         
-        // Icono del clima
+        // icono del clima
         const iconCode = data.weather[0].icon;
         const iconoElemento = document.getElementById("icono-clima");
         
-        // Limpiar clases de iconos anteriores
+        // limpiar clases de iconos anteriores
         iconoElemento.className = "fas"; 
 
         const iconMap = {
@@ -46,7 +47,7 @@ async function checkWeather(city) {
         const iconClass = iconMap[iconCode] || "fa-cloud";
         iconoElemento.classList.add(iconClass);
 
-        // LLAMADA A LA FUNCIÓN DE FONDO
+        // llamado a la funcion del fondo
         updateBackground(data.main.temp);
 
         climaCard.style.display = "block";
@@ -59,15 +60,15 @@ function updateBackground(temp) {
     const body = document.body;
     
     if (temp < 15) {
-        body.className = 'cold'; // Frío
+        body.className = 'cold'; // frio
     } else if (temp > 25) {
-        body.className = '';      // Cálido (fondo original)
+        body.className = '';      // Calido (fondo original)
     } else {
-        body.className = 'night'; // Templado / Noche
+        body.className = 'night'; // templado/noche
     }
 }
 
-// Eventos
+// eventos
 searchBtn.addEventListener("click", () => checkWeather(cityInput.value));
 cityInput.addEventListener("keypress", (e) => {
     if (e.key === "Enter") checkWeather(cityInput.value);
