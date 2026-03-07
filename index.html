@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
     <link
       href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
@@ -15,16 +17,35 @@
     <title></title>
   </head>
   <body>
+
+
     <div>
-      <p>weather forecast</p>
+      <p class="title">Pronóstico del Clima</p>
     </div>
-    
+
     <div class="search-container">
       <input type="text" placeholder=" Busca una Ciudad">
       <i class="fa fa-search"></i>
     </div>
 
+
+    <!--contenedor par los datos del clima-->
     
+<div id="clima-card" class="clima-card" style="display: none;">
+  <h2 id="ciudad">Ciudad</h2>
+  <div id="container-icono" class="weather-icon-display">
+    <i id="icono-clima" class="fas"></i>
+</div>
+  <p id="descripcion">Descripción</p>
+  <p id="temperatura">0°C</p>
+  <div class="detalles">
+  <span id="humedad">Humedad: 0%</span>
+   <span id="viento">Viento: 0 km/h</span>
+  </div>
+</div>
+
+
+
     <script src="index.js"></script>
   </body>
 </html>
